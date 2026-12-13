@@ -1,0 +1,255 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --yellow: #ffbc27;
+  --ink: #141a21;
+  --mono: 700 13px Consolas, monospace;
+  color: #fff;
+  font:
+    16px Arial,
+    sans-serif;
+}
+body {
+  overflow: hidden;
+  user-select: none;
+}
+canvas {
+  display: block;
+}
+main,
+aside {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  text-transform: uppercase;
+}
+main {
+  background: linear-gradient(90deg, #101520ef, #141923bf 25%, transparent 65%);
+  overflow: auto;
+}
+section {
+  margin-left: 7vw;
+  width: min(378px, 42vw);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px 0;
+}
+h1 {
+  font:
+    400 clamp(70px, min(9.7vw, 15vh), 155px)/0.89 Impact,
+    "Arial Black",
+    sans-serif;
+  letter-spacing: 0.005em;
+  transform: skew(-9deg) scaleX(0.9);
+  transform-origin: left;
+  margin: 0.21em 0 0.34em -0.02em;
+  text-shadow:
+    0 0.045em #21242c,
+    0 0.08em #11162269;
+}
+em {
+  color: var(--yellow);
+  font-style: normal;
+}
+.tag,
+footer,
+#stats,
+small {
+  font: var(--mono);
+  letter-spacing: 2px;
+}
+i {
+  display: inline-block;
+  vertical-align: middle;
+  width: 41px;
+  height: 13px;
+  margin-right: 8px;
+  background: repeating-linear-gradient(
+    -60deg,
+    var(--yellow) 0 6px,
+    transparent 6px 10px
+  );
+}
+button,
+select {
+  color: white;
+  background: #151c26dc;
+  border: 1px solid #ffffff45;
+  font:
+    800 14px Arial,
+    sans-serif;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+button {
+  width: 100%;
+  margin: 4px 0;
+  min-height: 49px;
+  text-align: left;
+  padding: 0 18px;
+  transition: background 0.15s;
+}
+.row {
+  display: flex;
+  gap: 8px;
+}
+.row button {
+  white-space: nowrap;
+  text-align: center;
+  font-size: clamp(10px, 1.12vw, 13px);
+  padding: 0 5px;
+}
+.row button:first-child {
+  width: 72%;
+}
+button b {
+  float: right;
+}
+button:hover {
+  background: #45505b;
+}
+#play,
+#back {
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 1000;
+  font-size: 19px;
+  min-height: 61px;
+  border: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 76%, 96% 100%, 0 100%);
+}
+#play:hover,
+#back:hover {
+  background: #ffda64;
+}
+footer {
+  margin-top: 24px;
+  color: #c2c8ce;
+}
+footer span,
+strong {
+  color: var(--yellow);
+}
+#settings {
+  background: #131922ec;
+  padding: 16px;
+}
+section:has(#settings:not([hidden])) h1 {
+  font-size: 54px;
+}
+label,
+.keys {
+  font: var(--mono);
+  line-height: 2.1;
+}
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0;
+}
+.keys {
+  border-bottom: 1px solid #ffffff33;
+  padding-bottom: 9px;
+  margin-bottom: 9px;
+  text-transform: none;
+  font-size: 14px;
+}
+input {
+  accent-color: var(--yellow);
+  width: 130px;
+  cursor: pointer;
+}
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+}
+select {
+  padding: 6px;
+  background: #2e3541;
+  font-size: 12px;
+}
+aside {
+  pointer-events: none;
+  text-shadow: 1px 2px 3px #000;
+}
+#aim {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font: bold 16px/32px Arial;
+  width: 32px;
+  text-align: center;
+  filter: drop-shadow(0 1px 1px #151515);
+}
+#aim:after,
+#aim:before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  top: 15px;
+  left: 0;
+  background: linear-gradient(90deg, white 25%, transparent 25% 75%, white 75%);
+}
+#aim:after {
+  transform: rotate(90deg);
+}
+#stats {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  white-space: pre;
+  background: #131922a6;
+  padding: 8px 12px;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+}
+#loadout {
+  position: absolute;
+  right: 3vw;
+  bottom: 5vh;
+  text-align: right;
+  font:
+    italic 900 23px "Arial Black",
+    Arial,
+    sans-serif;
+}
+#loadout div {
+  background: linear-gradient(90deg, transparent, #101722df);
+  padding: 2px 20px 3px 44px;
+  border-right: 5px solid var(--yellow);
+}
+#loadout strong {
+  font:
+    italic 900 48px Impact,
+    "Arial Black",
+    sans-serif;
+  margin-left: 12px;
+  vertical-align: middle;
+}
+small {
+  background: #131922d6;
+  padding: 5px;
+}
+small:empty {
+  display: none;
+}
+
+#flight {
+  position: absolute;
+  left: 24px;
+  bottom: 5vh;
+  white-space: pre;
+  font: var(--mono);
+  color: var(--yellow);
+  background: #131922c9;
+  border-left: 3px solid var(--yellow);
+  padding: 9px 13px;
+  letter-spacing: 1px;
+}
